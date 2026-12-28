@@ -97,7 +97,8 @@ if (process.env.NODE_ENV === 'production') {
 
     // The catchall handler: for any request that doesn't match an API route, send back React's index.html file.
     app.use((req, res) => {
-        res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+        // With `root`, a dot folder above the project (a worktree in .tmp/) doesn't make this a 404
+        res.sendFile('index.html', { root: path.join(__dirname, '../client/dist') });
     });
 }
 

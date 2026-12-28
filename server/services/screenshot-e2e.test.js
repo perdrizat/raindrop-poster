@@ -110,7 +110,7 @@ const TEST_CASES = [
 ];
 
 // Timestamped filenames so runs accumulate in server/scripts/screenshots/
-// without overwriting — the user compares captures across runs (CONTRIBUTING).
+// without overwriting — the user compares captures across runs (AGENTS.md).
 const timestamp = () => {
     const now = new Date();
     const p = (n) => String(n).padStart(2, '0');
@@ -144,7 +144,7 @@ function diagnoseBrowserLaunch(err) {
         out.push('  Install (Debian/Ubuntu): sudo apt-get install -y libnss3 libasound2   (libasound2t64 on Ubuntu 24.04+)');
     }
     out.push(`  Original error: ${original}`);
-    out.push('  See CONTRIBUTING.md -> Build & Run (local Chrome / e2e).');
+    out.push('  See CONTRIBUTING.md -> Set up.');
     return out.join('\n');
 }
 

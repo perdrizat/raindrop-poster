@@ -8,6 +8,8 @@
     "dev": "concurrently \"pnpm dev:client\" \"pnpm dev:server\"",
     "test": "pnpm -C client test && pnpm -C server test",
     "test:e2e": "pnpm -C server test:e2e",
+    "check": "pnpm lint && pnpm test && pnpm audit --audit-level=moderate",
+    "verify": "pnpm -C client build && node server/scripts/verify/run.js",
     "lint": "pnpm -C client lint && pnpm -C server lint",
     "build": "docker build --build-arg BUILD_TIME=\"$(date -u +'%Y-%m-%dT%H:%M:%SZ')\" -t raindrop-poster:$(node -p \"require('./package.json').version\") -t raindrop-poster:latest .",
     "release": "pnpm version patch",
