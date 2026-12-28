@@ -23,7 +23,7 @@ const ProviderButton = ({ providerName, providerId, isConnected, onConnect, onTe
                     </span>
                 </div>
                 {isConnected && (
-                    <svg className="w-5 h-5 text-blue-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg className="w-5 h-5 text-blue-500 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M20 6L9 17L4 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                 )}
@@ -32,7 +32,7 @@ const ProviderButton = ({ providerName, providerId, isConnected, onConnect, onTe
             {isConnected && onTest && (
                 <div className="mt-3">
                     <button
-                        className="w-full text-xs font-semibold py-2 rounded-md text-gray-600 bg-gray-100 hover:bg-gray-200 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600"
+                        className="w-full text-xs font-semibold py-2 rounded-md text-gray-600 bg-gray-100 hover:bg-gray-200 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors focus:outline-hidden focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600"
                         onClick={() => onTest(providerId)}
                         title={`Test API Connection with ${providerName}`}
                     >

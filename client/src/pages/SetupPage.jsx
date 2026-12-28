@@ -279,7 +279,7 @@ const SetupPage = () => {
             <div className="space-y-8 animate-fade-in w-full">
 
                 {/* Top Row: AI Prompt */}
-                <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6 mb-6">
+                <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-xs p-6 mb-6">
                     <div className="flex flex-col space-y-2">
                         <label htmlFor="objectives-input" className="text-base font-bold text-gray-900 dark:text-white">Custom AI Prompt (Objectives)</label>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -292,7 +292,7 @@ const SetupPage = () => {
                             value={objectives}
                             onChange={(e) => setObjectives(e.target.value)}
                             placeholder="E.g., Propose engaging social media posts that help me increase my follower count..."
-                            className="block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-3 px-4 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:bg-black dark:text-white transition-colors duration-200 resize-y"
+                            className="block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-3 px-4 text-sm focus:border-blue-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500 dark:bg-black dark:text-white transition-colors duration-200 resize-y"
                         />
                     </div>
                 </section>
@@ -306,69 +306,69 @@ const SetupPage = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Raindrop BYOK */}
-                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6 flex flex-col space-y-4">
+                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-xs p-6 flex flex-col space-y-4">
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Raindrop.io App {sysStatus?.hasRaindropConfig && <span className="text-green-500 text-sm ml-2">✓ Configured</span>}</h3>
-                        <div className="space-y-3 flex-grow">
+                        <div className="space-y-3 grow">
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Client ID</label>
-                                <input type="text" value={raindropClientId} onChange={e => setRaindropClientId(e.target.value)} placeholder="Enter Client ID" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="text" value={raindropClientId} onChange={e => setRaindropClientId(e.target.value)} placeholder="Enter Client ID" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Client Secret</label>
-                                <input type="password" value={raindropClientSecret} onChange={e => setRaindropClientSecret(e.target.value)} placeholder="Enter Client Secret" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="password" value={raindropClientSecret} onChange={e => setRaindropClientSecret(e.target.value)} placeholder="Enter Client Secret" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                         </div>
                     </section>
 
                     {/* Venice AI BYOK */}
-                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6 flex flex-col space-y-4">
+                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-xs p-6 flex flex-col space-y-4">
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Venice AI</h3>
-                        <div className="space-y-3 flex-grow">
+                        <div className="space-y-3 grow">
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Venice API Key {connections.venice && <span className="text-green-500">✓</span>}</label>
-                                <input type="password" value={veniceApiKey} onChange={e => setVeniceApiKey(e.target.value)} placeholder="Enter Venice API Key" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="password" value={veniceApiKey} onChange={e => setVeniceApiKey(e.target.value)} placeholder="Enter Venice API Key" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                         </div>
                     </section>
 
                     {/* Cloudflare R2 BYOK */}
-                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6 flex flex-col space-y-4">
+                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-xs p-6 flex flex-col space-y-4">
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Cloudflare R2 {sysStatus?.hasR2Config && <span className="text-green-500 text-sm ml-2">✓ Configured</span>}</h3>
-                        <div className="space-y-3 flex-grow">
+                        <div className="space-y-3 grow">
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Account ID</label>
-                                <input type="text" value={r2AccountId} onChange={e => setR2AccountId(e.target.value)} placeholder="Enter Account ID" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="text" value={r2AccountId} onChange={e => setR2AccountId(e.target.value)} placeholder="Enter Account ID" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Access Key ID</label>
-                                <input type="password" value={r2AccessKeyId} onChange={e => setR2AccessKeyId(e.target.value)} placeholder="Enter Access Key ID" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="password" value={r2AccessKeyId} onChange={e => setR2AccessKeyId(e.target.value)} placeholder="Enter Access Key ID" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Secret Access Key</label>
-                                <input type="password" value={r2SecretAccessKey} onChange={e => setR2SecretAccessKey(e.target.value)} placeholder="Enter Secret Access Key" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="password" value={r2SecretAccessKey} onChange={e => setR2SecretAccessKey(e.target.value)} placeholder="Enter Secret Access Key" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Bucket Name</label>
-                                <input type="text" value={r2BucketName} onChange={e => setR2BucketName(e.target.value)} placeholder="Enter Bucket Name" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="text" value={r2BucketName} onChange={e => setR2BucketName(e.target.value)} placeholder="Enter Bucket Name" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Public URL</label>
-                                <input type="text" value={r2PublicUrl} onChange={e => setR2PublicUrl(e.target.value)} placeholder="https://pub-xxx.r2.dev" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="text" value={r2PublicUrl} onChange={e => setR2PublicUrl(e.target.value)} placeholder="https://pub-xxx.r2.dev" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                         </div>
                     </section>
 
                     {/* Buffer BYOK */}
-                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6 flex flex-col space-y-4">
+                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-xs p-6 flex flex-col space-y-4">
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Buffer Configuration</h3>
-                        <div className="space-y-3 flex-grow">
+                        <div className="space-y-3 grow">
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Organization / Profile ID</label>
-                                <input type="text" value={bufferProfileId} onChange={e => setBufferProfileId(e.target.value)} placeholder="Enter Profile/Org ID" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="text" value={bufferProfileId} onChange={e => setBufferProfileId(e.target.value)} placeholder="Enter Profile/Org ID" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                             <div>
                                 <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Access Token {connections.buffer && <span className="text-green-500 text-sm ml-2">✓ Configured</span>}</label>
-                                <input type="password" value={bufferAccessToken} onChange={e => setBufferAccessToken(e.target.value)} placeholder="Enter Access Token" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-none dark:bg-black dark:text-white" />
+                                <input type="password" value={bufferAccessToken} onChange={e => setBufferAccessToken(e.target.value)} placeholder="Enter Access Token" className="mt-1 block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2 px-3 text-sm focus:border-blue-500 focus:outline-hidden dark:bg-black dark:text-white" />
                             </div>
                         </div>
                     </section>
@@ -377,10 +377,10 @@ const SetupPage = () => {
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 mt-12">User Workflows & Connections</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {/* COLUMN 1: Bookmarks */}
-                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6 flex flex-col space-y-4 transition-colors duration-300">
+                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-xs p-6 flex flex-col space-y-4 transition-colors duration-300">
                         <h2 className="text-xl font-bold text-gray-900 dark:text-white">Bookmarks</h2>
 
-                        <div className="flex flex-col space-y-4 flex-grow">
+                        <div className="flex flex-col space-y-4 grow">
                             <ProviderButton
                                 providerName="Raindrop.io"
                                 providerId="raindropio"
@@ -397,7 +397,7 @@ const SetupPage = () => {
                                         value={selectedTag}
                                         onChange={(e) => setSelectedTag(e.target.value)}
                                         disabled={!connections.raindropio || tags.length === 0}
-                                        className="block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2.5 pl-3 pr-10 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:bg-black dark:text-white disabled:opacity-50 transition-colors duration-200"
+                                        className="block w-full rounded-md border border-gray-200 dark:border-gray-800 bg-gray-50 py-2.5 pl-3 pr-10 text-sm focus:border-blue-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500 dark:bg-black dark:text-white disabled:opacity-50 transition-colors duration-200"
                                     >
                                         {!connections.raindropio && <option value="">Connect first...</option>}
                                         {connections.raindropio && tags.length === 0 && <option value="">Loading...</option>}
@@ -416,10 +416,10 @@ const SetupPage = () => {
                     </section>
 
                     {/* COLUMN 2: Connections */}
-                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6 flex flex-col space-y-4 transition-colors duration-300">
+                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-xs p-6 flex flex-col space-y-4 transition-colors duration-300">
                         <h2 className="text-xl font-bold text-gray-900 dark:text-white">Services</h2>
 
-                        <div className="flex flex-col space-y-4 flex-grow">
+                        <div className="flex flex-col space-y-4 grow">
                             <ProviderButton
                                 providerName="Venice.ai"
                                 providerId="venice"
@@ -439,10 +439,10 @@ const SetupPage = () => {
                     </section>
 
                     {/* COLUMN 3: Publishing */}
-                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6 flex flex-col space-y-4 transition-colors duration-300">
+                    <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-xs p-6 flex flex-col space-y-4 transition-colors duration-300">
                         <h2 className="text-xl font-bold text-gray-900 dark:text-white">Publishing</h2>
 
-                        <div className="flex flex-col space-y-4 flex-grow">
+                        <div className="flex flex-col space-y-4 grow">
                             <ProviderButton
                                 providerName="Buffer.com"
                                 providerId="buffer"
@@ -467,7 +467,7 @@ const SetupPage = () => {
                                                                 : prev.filter(c => (typeof c === 'string' ? c : c.id) !== ch.id)
                                                         );
                                                     }}
-                                                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                                    className="rounded-sm border-gray-300 text-blue-600 focus:ring-blue-500"
                                                 />
                                                 {ch.service}: {ch.name}
                                             </label>
@@ -487,7 +487,7 @@ const SetupPage = () => {
                         </div>
                     )}
                     <button
-                        className={`inline-flex items-center justify-center rounded-md px-6 py-3 border border-transparent text-base font-medium text-white shadow-sm transition-all duration-200 ${isSaving ? 'bg-blue-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 disabled:bg-gray-400 dark:disabled:bg-gray-700'}`}
+                        className={`inline-flex items-center justify-center rounded-md px-6 py-3 border border-transparent text-base font-medium text-white shadow-xs transition-all duration-200 ${isSaving ? 'bg-blue-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 disabled:bg-gray-400 dark:disabled:bg-gray-700'}`}
                         onClick={handleSave}
                         disabled={isSaving}
                     >

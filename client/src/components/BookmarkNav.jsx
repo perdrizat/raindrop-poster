@@ -20,7 +20,7 @@ const BookmarkNav = ({
             <button
                 onClick={onNewer}
                 disabled={newerDisabled || atFirst}
-                className="w-full sm:w-auto inline-flex items-center justify-center rounded-md px-4 py-2 border border-transparent text-sm font-medium text-white transition-all duration-200 bg-blue-600 hover:bg-blue-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 disabled:bg-blue-400 disabled:dark:bg-blue-900/50 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-md px-4 py-2 border border-transparent text-sm font-medium text-white transition-all duration-200 bg-blue-600 hover:bg-blue-700 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 disabled:bg-blue-400 disabled:dark:bg-blue-900/50 disabled:opacity-70 disabled:cursor-not-allowed"
             >
                 &lt; Newer
             </button>
@@ -41,7 +41,7 @@ const BookmarkNav = ({
             <button
                 onClick={onOlder}
                 disabled={olderDisabled || atLast}
-                className="w-full sm:w-auto inline-flex items-center justify-center rounded-md px-4 py-2 border border-transparent text-sm font-medium text-white transition-all duration-200 bg-blue-600 hover:bg-blue-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 disabled:bg-blue-400 disabled:dark:bg-blue-900/50 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-md px-4 py-2 border border-transparent text-sm font-medium text-white transition-all duration-200 bg-blue-600 hover:bg-blue-700 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 disabled:bg-blue-400 disabled:dark:bg-blue-900/50 disabled:opacity-70 disabled:cursor-not-allowed"
             >
                 Older &gt;
             </button>

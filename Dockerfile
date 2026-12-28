@@ -1,8 +1,8 @@
 # Stage 1: Build the Vite client
-# pnpm 11 requires Node >= 22.13 (node:sqlite builtin)
-FROM node:22-slim AS builder
+# Same Node major as .node-version
+FROM node:24-slim AS builder
 
-RUN npm install -g pnpm@11.5.3
+RUN npm install -g pnpm@12.30.1
 
 WORKDIR /app
 
@@ -30,12 +30,12 @@ RUN pnpm -C client build
 # Pin to the project's puppeteer version (server/package.json) so the Chrome the
 # base image ships matches what the app launches. `:latest` floats and drifted a
 # newer Chrome across devboxes, breaking `puppeteer browsers install chrome`.
-FROM ghcr.io/puppeteer/puppeteer:25.1.0
+FROM ghcr.io/puppeteer/puppeteer:26.3.0
 
 # We need to run as root to bind to port 80
 USER root
 
-RUN npm install -g pnpm@11.5.3
+RUN npm install -g pnpm@12.30.1
 
 # Set environment to production
 ENV NODE_ENV=production

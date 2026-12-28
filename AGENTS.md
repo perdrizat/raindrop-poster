@@ -34,11 +34,12 @@ code both sides import.
 
 ## Watch out for
 
-- **Node:** stay on the version in `.node-version`. Node 24.16 and 24.17 unpack Puppeteer's Chrome incompletely and report success
-  ([nodejs/node#63487](https://github.com/nodejs/node/issues/63487)); so does Node 26.
+- **Node:** stay on the version in `.node-version`. Node 26 and 24.16 to 24.17 unpack Puppeteer's Chrome incompletely and report
+  success ([nodejs/node#63487](https://github.com/nodejs/node/issues/63487)).
 - **Puppeteer:** the image tag in the `Dockerfile` and the `puppeteer` package must be the same version, or Chrome isn't found.
-- **`sqlite3` stays on 5.x:** 6.x needs glibc 2.38, which the Puppeteer 25.1.0 image doesn't have. The container then dies at startup
-  while all tests pass. Test native packages inside the image.
+- **`sqlite3` stays on 5.x:** 6.x needs glibc 2.38, which the Puppeteer image doesn't have (last checked with 26.3.0). It passes every
+  test on the host and crashes in the container. CI's `container` job is the check that counts for native packages.
+- **`overrides` in `pnpm-workspace.yaml`** each say why they exist and when they can go. Check them on every dependency update.
 
 ## Releases (only when the user asks)
 

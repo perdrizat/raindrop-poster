@@ -1,8 +1,20 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Dark mode follows the .dark class set by ThemeToggle, not the OS setting */
+@custom-variant dark (&:is(.dark *));
 
 @layer base {
+  /* Tailwind 4 changed these defaults; keep the app's look */
+  *, ::before, ::after, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
   body {
     @apply font-sans antialiased bg-gray-50 text-gray-900 transition-colors duration-300;
   }

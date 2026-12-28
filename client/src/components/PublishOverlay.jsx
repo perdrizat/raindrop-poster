@@ -29,7 +29,7 @@ const PublishOverlay = ({ type, message, url, partialErrors, tagWarning, onDismi
                     )}
 
                     {partialErrors && partialErrors.length > 0 && (
-                        <div className="mt-2 p-2 rounded bg-yellow-50 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300 text-xs">
+                        <div className="mt-2 p-2 rounded-sm bg-yellow-50 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300 text-xs">
                             <p className="font-semibold mb-1">Some channels failed:</p>
                             <ul className="list-disc list-inside">
                                 {partialErrors.map((err, i) => <li key={i}>{err}</li>)}
