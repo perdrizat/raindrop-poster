@@ -20,7 +20,7 @@ export default defineConfig([
     },
     {
         // Code evaluated inside the browser page context (page.evaluate, evaluateOnNewDocument)
-        files: ['services/highlighter.js', 'services/screenshotService.js', 'services/scraperService.js', 'scripts/*.mjs'],
+        files: ['services/highlighter.js', 'services/screenshotService.js', 'services/scraperService.js', 'scripts/*.mjs', 'scripts/verify/run.js'],
         languageOptions: {
             globals: { ...globals.node, ...globals.browser },
         },

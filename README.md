@@ -48,4 +48,4 @@ docker compose up -d
 ```
 Available at `http://localhost` (port 80). SQLite data persists in a Docker volume across container restarts.
 
-For architecture details, testing, and development setup, see [CONTRIBUTING.md](CONTRIBUTING.md).
+To set up a development environment and propose changes, see [CONTRIBUTING.md](CONTRIBUTING.md).

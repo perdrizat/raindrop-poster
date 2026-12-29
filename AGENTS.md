@@ -1,0 +1,48 @@
+# Raindrop Poster
+
+<!-- For agents. Short and specific to this repo: only what the code doesn't show. Setup for people is in CONTRIBUTING.md. -->
+
+React client (`client/`) and Express server (`server/`) that turn Raindrop bookmarks into Buffer posts. pnpm workspace; `shared/` holds
+code both sides import.
+
+## Commands
+
+- Check (run before every commit): `pnpm check` (lint, unit tests, dependency audit)
+- Run: `pnpm dev` (client on :5173, server on :3001)
+- Verify a change in the real thing: `.claude/skills/verify/SKILL.md`
+- Screenshot suite against real websites: `pnpm test:e2e`
+
+## Never
+
+- **Never publish with "Now"** in a test or by hand, and never let a test post reach a social network.
+- Never delete anything in `server/scripts/screenshots/`. The user compares captures across runs.
+- Never use `npm install` or `npx`: they bypass the 7-day rule in `pnpm-workspace.yaml`.
+
+## Conventions
+
+- **API contracts:** `fixtures/apiContracts.js` is shared by server tests and client mocks. Change a response shape and its fixture
+  together. Add a fixture when another endpoint drifts.
+- **Coverage floors** are in the vitest configs. Add tests; don't lower a floor.
+- **Screenshots:** every URL that fails in production becomes a `TEST_CASES` entry in `server/services/screenshot-e2e.test.js`. That is
+  the only screenshot suite; don't start another.
+- **Credentials** are entered in the Setup page and stored in SQLite. Read them with `getConfig` (environment first, then SQLite).
+- **Dates** travel as ISO strings. Locale formats are ambiguous.
+- **Character limits** (`shared/platformLimits.js`) count the post, two line breaks and the URL, which counts as 23 characters where the
+  network shortens links. The quote and author appear only in the image and don't count.
+- **Images** stay local until publishing, then go to R2, and are deleted there once Buffer has sent the post.
+- **No authentication, on purpose:** access control is the deployment's job (see README). Don't add it to single routes.
+
+## Watch out for
+
+- **Node:** stay on the version in `.node-version`. Node 24.16 and 24.17 unpack Puppeteer's Chrome incompletely and report success
+  ([nodejs/node#63487](https://github.com/nodejs/node/issues/63487)); so does Node 26.
+- **Puppeteer:** the image tag in the `Dockerfile` and the `puppeteer` package must be the same version, or Chrome isn't found.
+- **`sqlite3` stays on 5.x:** 6.x needs glibc 2.38, which the Puppeteer 25.1.0 image doesn't have. The container then dies at startup
+  while all tests pass. Test native packages inside the image.
+
+## Releases (only when the user asks)
+
+- At most one version bump a day: `pnpm release`, then `pnpm build`. Later fixes that day keep the version.
+- Only the root `package.json` has a version. The tag `v<version>` marks the commit that was deployed, so it moves with same-day fixes.
+- `CHANGELOG.md` is written at release time, from the commit messages.
+- The user deploys, with `pnpm deploy:remote`.
