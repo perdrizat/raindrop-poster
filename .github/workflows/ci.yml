@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  lint-and-test:
+  check:   # the ruleset on main requires a job with this name
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
