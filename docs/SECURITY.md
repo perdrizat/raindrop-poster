@@ -44,6 +44,11 @@ Numbers stay the same forever; new ones go at the end.
 | **R10** | Keys and tokens never reach the browser, the log or an error message |
 | **R11** | In Raindrop, the app changes only the tags of the bookmark that was just posted |
 
+**How R6 is enforced:** by a firewall inside the container (`docker/entrypoint.sh`), because it sees where a connection really goes,
+whatever the address looked like. It blocks private and other special IPv4 ranges, all of IPv6, and the app's own API. The only exception is DNS, at the
+servers that Docker was given. Then the app starts as a normal user who can't change the rules. If they can't be set, the app doesn't
+start. `scripts/test-container.sh` proves this in CI. `pnpm dev` runs without the firewall.
+
 ## What we protect
 
 | Data | Where | Who can read it |
@@ -73,7 +78,8 @@ All of them are open to whoever can reach the app.
 
 ## Rules for code
 
-- A new route goes into the table above. If it opens an address, it uses `assertPublicHttpUrl` (`server/services/urlGuard.js`). If it costs
+- A new route goes into the table above. If it opens an address, it uses `assertPublicHttpUrl` (`server/services/urlGuard.js`), which
+  gives a clear error early. The firewall is what protects, so don't add more address checks or block scripts. If it costs
   something, it goes behind `expensiveRouteLimiter`.
 - An address from a request, an article or the AI is never opened or used as part of a host name without that check.
 - Calls to other services have a time limit and a limited number of tries.

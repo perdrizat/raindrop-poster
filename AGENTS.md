@@ -43,6 +43,9 @@ Read these before you change what they cover, and update them in the same pull r
 - **Node:** stay on the version in `.node-version`. Node 26 and 24.16 to 24.17 unpack Puppeteer's Chrome incompletely and report
   success ([nodejs/node#63487](https://github.com/nodejs/node/issues/63487)).
 - **Puppeteer:** the image tag in the `Dockerfile` and the `puppeteer` package must be the same version, or Chrome isn't found.
+- **Container start:** `docker/entrypoint.sh` sets the firewall as root, then runs the app as `pptruser` without any rights. If the app has to
+  reach something new on the local network, or write outside `/app/data`, it fails there but not with `pnpm dev`. After changes to the
+  `Dockerfile` or the script, run `scripts/test-container.sh`.
 - **`sqlite3` stays on 5.x:** 6.x needs glibc 2.38, which the Puppeteer image doesn't have (last checked with 26.3.0). It passes every
   test on the host and crashes in the container. CI's `container` job is the check that counts for native packages.
 - **`overrides` in `pnpm-workspace.yaml`** each say why they exist and when they can go. Check them on every dependency update.

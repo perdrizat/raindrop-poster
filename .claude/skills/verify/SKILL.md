@@ -23,7 +23,7 @@ Depending on the change, also:
 |---|---|
 | `screenshotService.js`, `highlighter.js`, `scraperService.js` | `pnpm test:e2e`, then look at every new image in `server/scripts/screenshots/`: quote fully highlighted, no popups, full page width, correct attribution |
 | AI images (`venice.js`) | `pnpm verify --ai-image` (costs credits) |
-| `Dockerfile`, native packages, Puppeteer | build the image, start it, and load `sqlite3` inside it; passing on the host proves nothing |
+| `Dockerfile`, native packages, Puppeteer | `pnpm build`, then `scripts/test-container.sh` (it also loads `sqlite3`); passing on the host proves nothing |
 
 ## When it stops
 

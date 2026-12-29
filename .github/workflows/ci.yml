@@ -62,8 +62,5 @@ jobs:
         run: |
           docker run --rm --entrypoint node -w /app/server raindrop-poster:ci --input-type=module -e "const p = (await import('puppeteer')).default; const b = await p.launch({ args: ['--no-sandbox'] }); console.log(await b.version()); await b.close()"
 
-      - name: Start the app
-        run: |
-          docker run -d --name app -p 8080:80 raindrop-poster:ci
-          curl -sS --fail --retry 20 --retry-delay 1 --retry-all-errors localhost:8080/api/health || { docker logs app; exit 1; }
-          curl -sS --fail localhost:8080/ | grep '<div id="root">'
+      - name: Start the app and test what it can reach
+        run: scripts/test-container.sh raindrop-poster:ci

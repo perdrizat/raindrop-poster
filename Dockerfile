@@ -32,8 +32,10 @@ RUN pnpm -C client build
 # newer Chrome across devboxes, breaking `puppeteer browsers install chrome`.
 FROM ghcr.io/puppeteer/puppeteer:26.3.0
 
-# We need to run as root to bind to port 80
+# Root only to build the image and to set the firewall at start. docker/entrypoint.sh then runs the app as pptruser.
 USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends nftables && rm -rf /var/lib/apt/lists/*
 
 RUN npm install -g pnpm@12.30.1
 
@@ -67,5 +69,7 @@ COPY --from=builder /app/client/dist ./client/dist
 # Expose port 80
 EXPOSE 80
 
-# Start the server
+# Set the firewall, then start the server
+COPY docker/entrypoint.sh /usr/local/bin/
+ENTRYPOINT ["entrypoint.sh"]
 CMD ["node", "server/index.js"]
