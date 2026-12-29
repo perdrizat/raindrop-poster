@@ -14,29 +14,29 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1108.0",
+    "@aws-sdk/client-s3": "^3.1195.0",
     "@mozilla/readability": "^0.6.0",
-    "axios": "^1.19.0",
+    "axios": "^1.22.0",
     "connect-sqlite3": "^0.9.18",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "express-rate-limit": "^8.6.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "express-session": "^1.19.0",
     "generic-pool": "^3.9.0",
-    "jsdom": "^29.1.1",
-    "puppeteer": "^25.1.0",
+    "jsdom": "^31.3.0",
+    "puppeteer": "^26.3.0",
     "puppeteer-extra": "^3.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2",
     "sqlite3": "^5.1.7",
-    "turndown": "^7.2.4"
+    "turndown": "^7.2.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@vitest/coverage-v8": "^4.1.10",
-    "eslint": "^10.8.1",
-    "globals": "^17.10.0",
-    "supertest": "^7.2.2",
-    "vitest": "^4.1.10"
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
   }
 }

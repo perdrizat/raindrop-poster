@@ -20,9 +20,9 @@
   "license": "ISC",
   "description": "",
   "engines": {
-    "node": ">=22.13.0 <24.16.0"
+    "node": "^24.18.0"
   },
   "devDependencies": {
-    "concurrently": "^10.0.4"
+    "concurrently": "^10.1.0"
   }
 }

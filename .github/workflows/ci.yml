@@ -4,18 +4,23 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '0 6 * * 1'   # new advisories also appear without a push
+
+permissions:
+  contents: read
 
 jobs:
   check:   # the ruleset on main requires a job with this name
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
-          version: 11.5.3
+          version: 12.30.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           # Single source of truth — keeps CI on the same Node as devs. Bump .node-version only.
           node-version-file: .node-version
@@ -34,5 +39,31 @@ jobs:
         run: pnpm test
 
       - name: Audit dependencies
-        run: pnpm audit --audit-level high
-        continue-on-error: true
+        run: pnpm audit --audit-level=moderate
+
+  # Native packages and Chrome depend on the image, so the host's tests can't cover them
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the image
+        run: docker build -t raindrop-poster:ci .
+
+      - name: Show versions
+        run: |
+          docker run --rm --entrypoint sh raindrop-poster:ci -c 'node --version; ldd --version | head -1'
+
+      - name: Load sqlite3
+        run: |
+          docker run --rm --entrypoint node -w /app/server raindrop-poster:ci -e "new (require('sqlite3').Database)(':memory:').get('select sqlite_version() v', (e, r) => { if (e) throw e; console.log(r) })"
+
+      - name: Start Chrome
+        run: |
+          docker run --rm --entrypoint node -w /app/server raindrop-poster:ci --input-type=module -e "const p = (await import('puppeteer')).default; const b = await p.launch({ args: ['--no-sandbox'] }); console.log(await b.version()); await b.close()"
+
+      - name: Start the app
+        run: |
+          docker run -d --name app -p 8080:80 raindrop-poster:ci
+          curl -sS --fail --retry 20 --retry-delay 1 --retry-all-errors localhost:8080/api/health || { docker logs app; exit 1; }
+          curl -sS --fail localhost:8080/ | grep '<div id="root">'
