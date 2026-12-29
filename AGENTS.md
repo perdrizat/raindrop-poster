@@ -3,7 +3,13 @@
 <!-- For agents. Short and specific to this repo: only what the code doesn't show. Setup for people is in CONTRIBUTING.md. -->
 
 React client (`client/`) and Express server (`server/`) that turn Raindrop bookmarks into Buffer posts. pnpm workspace; `shared/` holds
-code both sides import.
+code both sides import. It runs as one Docker container, which the user deploys.
+
+Read these before you change what they cover, and update them in the same pull request:
+
+- [docs/PRODUCT.md](docs/PRODUCT.md): who it's for, the workflow, what we don't build, principles for unclear cases
+- [docs/DESIGN.md](docs/DESIGN.md): colors, building blocks, behavior, accessibility, wording
+- [docs/SECURITY.md](docs/SECURITY.md): what would hurt most, numbered requirements, all routes, rules for new ones
 
 ## Commands
 
@@ -30,7 +36,7 @@ code both sides import.
 - **Character limits** (`shared/platformLimits.js`) count the post, two line breaks and the URL, which counts as 23 characters where the
   network shortens links. The quote and author appear only in the image and don't count.
 - **Images** stay local until publishing, then go to R2, and are deleted there once Buffer has sent the post.
-- **No authentication, on purpose:** access control is the deployment's job (see README). Don't add it to single routes.
+- **No login, on purpose.** Don't add one to single routes, see [docs/SECURITY.md](docs/SECURITY.md#who-is-trusted).
 
 ## Watch out for
 
