@@ -13,6 +13,12 @@ onlyBuiltDependencies:
 # than 7 days ago (10080 minutes), giving the ecosystem time to catch
 # compromised releases before they reach this machine.
 minimumReleaseAge: 10080
+# Exceptions for vulnerability fixes, only for these exact versions. Remove both after 2027-01-01 22:30.
+# minimatch 11.0.25 fixes GHSA-p9q2-3w37-w9wr and needs the second one. Both were released on 2026-12-25 by the
+# release workflow of their GitHub projects (provenance and checksum checked on 2026-12-30).
+minimumReleaseAgeExclude:
+  - minimatch@11.0.25
+  - '@isaacs/nonrecursive-glob-match@1.1.13'
 
 allowBuilds:
   esbuild: true
@@ -25,3 +31,6 @@ overrides:
   # Added 2026-12-28. Remove both when sqlite3 6 runs in the Puppeteer image.
   tar: ^8.0.2
   sqlite3>node-gyp: ^12.4.0
+  # GHSA-p9q2-3w37-w9wr, reaches us only through eslint. Added 2026-12-30.
+  # Remove when "pnpm why minimatch" shows 11.0.25 or newer without it.
+  minimatch@11: 11.0.25
