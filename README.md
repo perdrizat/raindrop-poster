@@ -49,6 +49,16 @@ docker compose up -d
 ```
 Available at `http://localhost` (port 80). SQLite data persists in a Docker volume across container restarts.
 
+The app opens web pages in its own browser. A firewall inside the container keeps those pages away from the other devices on your network.
+Without it, the app doesn't start, and the log says what to change:
+
+- The container needs the permission `NET_ADMIN`. `docker-compose.yml` already has it; for `docker run`, add `--cap-add NET_ADMIN`.
+- It can't use the host's network, and it has to start as root. It switches to a normal user (ID 10042) before the app starts, and gives the files in the data folder to that user.
+
+**TrueNAS custom app:** choose Edit. Under *Security Context Configuration*, add the capability `NET_ADMIN`, and leave *Privileged* and
+*Custom User* off. Under *Network Configuration*, leave *Host Network* off. If you installed the app from YAML, add the `cap_add` lines
+from `docker-compose.yml` instead.
+
 ## More
 
 - [docs/PRODUCT.md](docs/PRODUCT.md): who it's for, what it costs, and what it won't do

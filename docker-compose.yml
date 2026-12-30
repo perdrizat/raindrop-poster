@@ -8,6 +8,9 @@ services:
     #   - "127.0.0.1:80:80"
     ports:
       - "80:80"
+    # For the firewall that keeps the app away from other devices on your network. Without it, the app doesn't start.
+    cap_add:
+      - NET_ADMIN
     volumes:
       - raindrop-data:/app/data
     restart: unless-stopped

@@ -32,7 +32,7 @@ Worst first.
 |---|---|---|
 | **T1** | A post goes out that the user didn't want, or goes out twice: through an error, a repeated try, the AI or a test | Prevent: P1, P2 |
 | **T2** | Costs run away, through an error, a loop or misuse of the API | Limit: P3 |
-| **T3** | An article page uses the app's browser to attack other devices on the network. The app opens any web page in a real browser inside that network, so this matters more here than in most small apps | Prevent: P4, P5 |
+| **T3** | An article page uses the app's browser to attack other devices on the network. The app opens any web page in a real browser inside that network, so this matters more here than in most small apps | Prevent: P4, P5, D2 |
 | **T4** | Another website in the user's browser uses the app behind their back, to publish or replace keys | Prevent: P6 |
 | **T5** | Keys leak through the page, the log or an error message | Prevent: P7 |
 | **T6** | The app damages bookmarks | Limit: it changes only the tags of the bookmark that was just posted |
@@ -62,3 +62,7 @@ Never renumbered; new ones go at the end.
 - **D1: No login** (2026-06). One user on a trusted network, and a VPN or a proxy with a sign-in does this better, see the
   [README](../README.md). Don't add checks to single routes; a login would be one check in front of the whole API. Look at it again if the app
   should be reachable from the internet, or get a second user.
+- **D2: A firewall inside the container keeps the app off the local network** (2026-12). It sees where a connection really goes. Checking
+  addresses or blocking scripts would always miss a case and make screenshots worse, so don't add either; `assertPublicHttpUrl` is only there for
+  a clear error message. The app runs without the right to change the firewall, and doesn't start without it. Details are in
+  `docker/entrypoint.sh`, the proof is in `scripts/test-container.sh`. Look at it again if the app has to reach something on the local network.

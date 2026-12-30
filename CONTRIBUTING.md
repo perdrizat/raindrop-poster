@@ -46,7 +46,9 @@ Set it up once with `pnpm verify --setup` and follow the steps it prints. The cr
 docker compose up --build -d     # local, on port 80
 pnpm release                     # new version
 pnpm build                       # image with version and latest tags
+scripts/test-container.sh        # test the image: firewall, user rights, data folder
 pnpm deploy:remote               # send it to the server in .env (DEPLOY_TARGET) and restart the app
 ```
 
-If the restart fails, open the app in TrueNAS, choose Edit, then Save.
+The app on the server needs the `NET_ADMIN` permission, see [README](README.md#docker-deployment-production). Add it before the first deployment
+of a version with the firewall. If the restart fails, open the app in TrueNAS, choose Edit, then Save.

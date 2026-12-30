@@ -5,10 +5,8 @@ import net from 'node:net';
  * SSRF guard for user-supplied URLs that the server will fetch (scrape, screenshot).
  * Allows only http/https to hosts that resolve exclusively to public addresses.
  *
- * Known limitation: a malicious server can still redirect a request to an internal
- * address after this check passes (redirect-based SSRF), and DNS answers can change
- * between check and use. This guard raises the bar; it is not a substitute for
- * network-level egress controls.
+ * This gives a clear error early. It can't see redirects, page scripts or changing DNS
+ * answers; the container's firewall (docker/entrypoint.sh) blocks those.
  */
 
 const PRIVATE_V4_RANGES = [
