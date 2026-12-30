@@ -25,6 +25,7 @@ The application supports the following core workflows:
 * Run it on a trusted LAN, or access it remotely via a VPN such as [Tailscale](https://tailscale.com/) or WireGuard.
 * If you must put it behind a public hostname, front it with an authenticating reverse proxy (e.g. Caddy with `basic_auth`, or an OAuth proxy).
 * To restrict access to the Docker host itself, change the port binding in `docker-compose.yml` to `127.0.0.1:80:80`.
+* **If something goes wrong,** such as unwanted posts, rising costs or leaked keys: stop the container, then revoke the keys at Raindrop, Venice, Buffer and Cloudflare. Posts that are already queued stay in Buffer, so delete them there.
 
 ## Setup & Deployment
 
@@ -58,10 +59,8 @@ Without it, the app doesn't start, and the log says what to change:
 *Custom User* off. Under *Network Configuration*, leave *Host Network* off. If you installed the app from YAML, add the `cap_add` lines
 from `docker-compose.yml` instead.
 
-`pnpm dev` runs without this firewall.
-
 ## More
 
 - [docs/PRODUCT.md](docs/PRODUCT.md): who it's for, what it costs, and what it won't do
-- [docs/SECURITY.md](docs/SECURITY.md): what is protected, who receives which data, and how to report a problem
+- [docs/SECURITY.md](docs/SECURITY.md): what could go wrong, what the app doesn't protect against, and how to report a problem
 - [CONTRIBUTING.md](CONTRIBUTING.md): set up a development environment and propose changes

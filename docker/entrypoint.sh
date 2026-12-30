@@ -1,5 +1,5 @@
 #!/bin/sh
-# Starts the app so that it can reach the internet but nothing on the local network, see docs/SECURITY.md (R6).
+# Starts the app so that it can reach the internet but nothing on the local network, see docs/SECURITY.md (P4, D2).
 # Needs root and NET_ADMIN to set the firewall, then gives up both for good before the app starts.
 set -eu
 
