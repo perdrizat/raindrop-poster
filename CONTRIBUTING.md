@@ -24,6 +24,10 @@ Outside Docker, Chrome needs two system libraries for screenshots: `sudo apt-get
 3. Run `pnpm verify` if you can (see below).
 4. Open a pull request that says what changed, how you tested it and what you didn't test. The maintainer merges.
 
+Found a security problem? Report it privately, see [docs/SECURITY.md](docs/SECURITY.md#report-a-problem).
+
+This is one person's tool: [docs/PRODUCT.md](docs/PRODUCT.md) says what fits.
+
 ## Verify against the real services
 
 `pnpm verify` runs the app against real Raindrop, Venice, Cloudflare R2 and Buffer accounts. It creates its own bookmarks and posts,

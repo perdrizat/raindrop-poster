@@ -8,7 +8,7 @@ The application supports the following core workflows:
 
 * **BYOK Setup Wizard:** A first-time configuration wizard where users "Bring Your Own Keys" for Raindrop.io, Venice AI, Buffer, and Cloudflare R2. All keys are persisted to a local SQLite database, surviving container and browser restarts.
 * **Unified Composition Workspace:** Queue navigation, AI generation, quote editing, image selection, and multi-channel publishing all happen seamlessly within a single consolidated screen without page loads.
-* **AI-Powered Generation:** Leverage the Venice LLM to automatically generate concise (~250 chars) post proposals based on the article's text and highlights.
+* **AI-Powered Generation:** Leverage the Venice LLM to generate three post proposals from the article's text and highlights, short enough for the strictest of your channels.
 * **2x2 Image Selection Grid:** Before publishing, choose from four image options displayed in a square grid:
   * **Cover Image** — the bookmark's cover image from Raindrop.io.
   * **Screenshot** — a Puppeteer-generated quote screenshot.
@@ -25,6 +25,7 @@ The application supports the following core workflows:
 * Run it on a trusted LAN, or access it remotely via a VPN such as [Tailscale](https://tailscale.com/) or WireGuard.
 * If you must put it behind a public hostname, front it with an authenticating reverse proxy (e.g. Caddy with `basic_auth`, or an OAuth proxy).
 * To restrict access to the Docker host itself, change the port binding in `docker-compose.yml` to `127.0.0.1:80:80`.
+* **If something goes wrong,** such as unwanted posts, rising costs or leaked keys: stop the container, then revoke the keys at Raindrop, Venice, Buffer and Cloudflare. Posts that are already queued stay in Buffer, so delete them there.
 
 ## Setup & Deployment
 
@@ -48,4 +49,8 @@ docker compose up -d
 ```
 Available at `http://localhost` (port 80). SQLite data persists in a Docker volume across container restarts.
 
-To set up a development environment and propose changes, see [CONTRIBUTING.md](CONTRIBUTING.md).
+## More
+
+- [docs/PRODUCT.md](docs/PRODUCT.md): who it's for, what it costs, and what it won't do
+- [docs/SECURITY.md](docs/SECURITY.md): what could go wrong, what the app doesn't protect against, and how to report a problem
+- [CONTRIBUTING.md](CONTRIBUTING.md): set up a development environment and propose changes
