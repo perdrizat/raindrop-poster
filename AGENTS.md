@@ -9,7 +9,7 @@ Read these before you change what they cover, and update them in the same pull r
 
 - [docs/PRODUCT.md](docs/PRODUCT.md): who it's for, the workflow, what we don't build, principles for unclear cases
 - [docs/DESIGN.md](docs/DESIGN.md): colors, building blocks, behavior, accessibility, wording
-- [docs/SECURITY.md](docs/SECURITY.md): what would hurt most, numbered requirements, all routes, rules for new ones
+- [docs/SECURITY.md](docs/SECURITY.md): what could go wrong, what we accept, numbered principles and decisions
 
 ## Commands
 
@@ -36,7 +36,9 @@ Read these before you change what they cover, and update them in the same pull r
 - **Character limits** (`shared/platformLimits.js`) count the post, two line breaks and the URL, which counts as 23 characters where the
   network shortens links. The quote and author appear only in the image and don't count.
 - **Images** stay local until publishing, then go to R2, and are deleted there once Buffer has sent the post.
-- **No login, on purpose.** Don't add one to single routes, see [docs/SECURITY.md](docs/SECURITY.md#who-is-trusted).
+- **No login, on purpose.** Don't add one to single routes, see [docs/SECURITY.md](docs/SECURITY.md#decisions).
+- **New routes:** what costs credits or opens a page goes behind `expensiveRouteLimiter`. An address from outside goes through
+  `assertPublicHttpUrl` first. What changes something is never a `GET`. Errors are logged; the browser gets a general message.
 
 ## Watch out for
 
