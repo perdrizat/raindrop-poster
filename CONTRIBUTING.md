@@ -12,6 +12,8 @@ pnpm install
 pnpm dev             # http://localhost:5173
 ```
 
+fnm keeps global tools separately for each Node version. If `pnpm` isn't found after `fnm use`, run `npm install -g pnpm@12.30.1`.
+
 Enter your API keys on the Setup page. No `.env` file is needed.
 
 Outside Docker, Chrome needs two system libraries for screenshots: `sudo apt-get install -y libnss3 libasound2t64`

@@ -64,4 +64,3 @@ They decide unclear cases, the first one first.
 
 - Should the app ever post without a review of each post? Today it can't.
 - Should it support several users or sets of accounts?
-- Should it get its own login? Today that is the deployment's job.
