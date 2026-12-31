@@ -35,7 +35,11 @@ export function blockReason({ method = 'get', url, data }, { bookmarkIds = [] } 
 
     if (hostname === 'api.raindrop.io' && method.toLowerCase() !== 'get') {
         const id = pathname.match(/^\/rest\/v1\/raindrop\/(\d+)$/)?.[1];
-        return id && bookmarkIds.includes(id) ? null : 'write to a bookmark that is not part of this run';
+        if (!id || !bookmarkIds.includes(id)) return 'write to a bookmark that is not part of this run';
+        let body = data;
+        try { if (typeof body === 'string') body = JSON.parse(body); } catch { /* refused below */ }
+        const onlyTags = method.toLowerCase() === 'put' && Object.keys(body || {}).join() === 'tags';
+        return onlyTags ? null : 'only the tags of a bookmark may change';
     }
     return null;
 }
@@ -79,3 +83,11 @@ export function movedPosts(before, after, now = new Date()) {
 /** Images the app uploaded, read from its log so that uploads of failed posts are found too. */
 export const r2KeysIn = (log) =>
     [...new Set([...log.matchAll(/R2 → PUT (screenshots\/[0-9a-f-]+\.png)/g)].map((m) => m[1]))];
+
+/** The channel of every post request the app sent, read from its log. */
+export const createPostsIn = (log) => [...log.matchAll(/Buffer API → createPost channel=(\S+)/g)].map((m) => m[1]);
+
+/** Names of the secrets whose value appears in the text. Never returns or prints a value. */
+export const leakedSecrets = (text, secrets) => Object.entries(secrets)
+    .filter(([, value]) => value?.length >= 8 && [value, encodeURIComponent(value)].some((v) => text.includes(v)))
+    .map(([name]) => name);

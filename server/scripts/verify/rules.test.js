@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-    MARKER, blockReason, minutesToNextSlot, remainingQuota, movedPosts, isTestPost, r2KeysIn,
+    MARKER, blockReason, minutesToNextSlot, remainingQuota, movedPosts, isTestPost, r2KeysIn, createPostsIn, leakedSecrets,
 } from './rules.js';
 
 const BUFFER = 'https://api.buffer.com/';
@@ -52,6 +52,16 @@ describe('blockReason — what the app under test may send', () => {
         expect(blockReason(put(12))).toMatch(/bookmark/);
         expect(blockReason({ method: 'delete', url: 'https://api.raindrop.io/rest/v1/raindrops/0' }, { bookmarkIds: ['12'] })).toMatch(/bookmark/);
         expect(blockReason({ url: 'https://api.raindrop.io/rest/v1/tags' })).toBeNull();
+    });
+
+    it('allows only a bookmark\'s tags to be changed', () => {
+        const send = (method, data) => blockReason({ method, url: 'https://api.raindrop.io/rest/v1/raindrop/12', data }, { bookmarkIds: ['12'] });
+        expect(send('put', { tags: ['a'] })).toBeNull();
+        expect(send('put', JSON.stringify({ tags: ['a'] }))).toBeNull();
+        expect(send('put', { tags: ['a'], title: 'x' })).toMatch(/tags/);
+        expect(send('put', { note: '' })).toMatch(/tags/);
+        expect(send('put', undefined)).toMatch(/tags/);
+        expect(send('delete')).toMatch(/tags/);
     });
 
     it('leaves other services alone', () => {
@@ -113,4 +123,23 @@ it('isTestPost only matches the marker', () => {
 it('r2KeysIn finds uploads in the server log', () => {
     const k = 'screenshots/123e4567-e89b-42d3-a456-426614174000.png';
     expect(r2KeysIn(`x\nR2 → PUT ${k} (12KB)\nR2 → PUT ${k} (12KB)\nR2 → PUT other/file.png (1KB)`)).toEqual([k]);
+});
+
+describe('createPostsIn', () => {
+    it('lists the channel of every post request in the log, repeated ones too', () => {
+        const line = (c) => `Buffer API → createPost channel=${c} mode=addToQueue scheduling=automatic draft=true +image\n`;
+        expect(createPostsIn(`started\n${line('a')}Buffer API ✓ channel=a postId=1\n${line('b')}${line('a')}`)).toEqual(['a', 'b', 'a']);
+        expect(createPostsIn('')).toEqual([]);
+    });
+});
+
+describe('leakedSecrets', () => {
+    const secrets = { VENICE_API_KEY: 'aaaa/aaaa+aaaa', BUFFER_ACCESS_TOKEN: 'bbbbbbbbbbbb', EMPTY: null, SHORT: 'x' };
+    it('names the keys that appear, but never their value', () => {
+        expect(leakedSecrets('Bearer bbbbbbbbbbbb', secrets)).toEqual(['BUFFER_ACCESS_TOKEN']);
+        expect(leakedSecrets('?key=aaaa%2Faaaa%2Baaaa', secrets)).toEqual(['VENICE_API_KEY']);
+    });
+    it('ignores missing values and ones too short to tell', () => {
+        expect(leakedSecrets('x null undefined', secrets)).toEqual([]);
+    });
 });
