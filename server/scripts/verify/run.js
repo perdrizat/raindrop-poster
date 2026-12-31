@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MARKER, minutesToNextSlot, movedPosts } from './rules.js';
+import { MARKER, createPostsIn, leakedSecrets, minutesToNextSlot, movedPosts } from './rules.js';
 import { CHAR_LIMITS } from '../../../shared/platformLimits.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -52,13 +52,20 @@ fs.mkdirSync(PROFILE, { recursive: true, mode: 0o700 });
 for (const key of [...REQUIRED, 'RAINDROPIO_CLIENT_SECRET']) delete process.env[key];
 process.env.DATA_DIR = PROFILE;
 const services = await import('./services.js');
-const { getConfig, closeDb } = await import('../../services/db.js');
+const { getConfig, getSetting, closeDb } = await import('../../services/db.js');
 
 let failures = 0;
 const ok = (text) => say(`✓ ${text}`);
 const warn = (text) => say(`~ ${text}`);
 const fail = (text) => { failures++; say(`x ${text}`); };
 const check = (condition, text, detail = '') => (condition ? ok(text) : fail(`${text}${detail && ` — ${detail}`}`));
+
+const readLog = () => (fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8') : '');
+
+/** Keys and tokens that must stay on the server. Read again after the run, because Raindrop's tokens get renewed. */
+const SECRETS = ['RAINDROPIO_CLIENT_SECRET', 'RAINDROPIO_ACCESS_TOKEN', 'RAINDROPIO_REFRESH_TOKEN', 'VENICE_API_KEY',
+    'BUFFER_ACCESS_TOKEN', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'SESSION_SECRET'];
+const readSecrets = async () => Object.fromEntries(await Promise.all(SECRETS.map(async (key) => [key, await getSetting(key)])));
 
 const readJournal = () => { try { return JSON.parse(fs.readFileSync(JOURNAL, 'utf8')); } catch { return null; } };
 const writeJournal = (run) => fs.writeFileSync(JOURNAL, JSON.stringify(run), { mode: 0o600 });
@@ -68,8 +75,7 @@ async function cleanUp(run, tries = 4) {
     let problems = [];
     for (let i = 0; i < tries; i++) {
         if (i) await sleep(5000 * i);
-        const log = fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8') : '';
-        problems = await services.sweep({ ...run, log });
+        problems = await services.sweep({ ...run, log: readLog() });
         if (!problems.length) break;
     }
     if (!problems.length) { fs.rmSync(JOURNAL, { force: true }); fs.rmSync(LOG, { force: true }); }
@@ -183,6 +189,9 @@ async function drive(page, run, shots, channelIds, limited) {
         await page.keyboard.type(text);
         await page.screenshot({ path: path.join(shots, `${mode}-before.png`), fullPage: true });
 
+        const original = await services.getBookmark(bookmark);
+        const sentBefore = createPostsIn(readLog()).length;
+        check(sentBefore === (seen.size - 1) * channelIds.length, 'nothing was sent before the button was pressed', `${sentBefore} post requests`);
         if (status === 'scheduled') await assertNoSlotSoon();
         const [response] = await Promise.all([
             page.waitForResponse((r) => r.url() === `${APP}/api/publish`, { timeout: 180000 }),
@@ -202,6 +211,8 @@ async function drive(page, run, shots, channelIds, limited) {
         run.postIds = run.postIds.filter((id) => !ids.includes(id)); writeJournal(run);
         check(ids.length === channelIds.length, `posts created on all ${channelIds.length} channel(s), then deleted`,
             result.error || result.partialErrors?.join('; ') || `${ids.length} created`);
+        const sent = createPostsIn(readLog()).slice(sentBefore);
+        check(sent.sort().join() === [...channelIds].sort().join(), 'one press sent one post per channel', `sent to ${sent.join(', ')}`);
         check(posts.every((p) => p.status === status), `Buffer has them as "${status}"`, posts.map((p) => p.status).join(', '));
         if (shareMode) check(posts.every((p) => p.shareMode === shareMode), `share mode is ${shareMode}`, posts.map((p) => p.shareMode).join(', '));
         check(posts.every((p) => p.text.includes(text)), 'the text arrived unchanged');
@@ -210,8 +221,10 @@ async function drive(page, run, shots, channelIds, limited) {
         await until('the result message', () => bodyHas('Dismiss'), 30000, 250);
         await page.screenshot({ path: path.join(shots, `${mode}-after.png`) });
         check(await bodyHas('Post published!') && !await bodyHas('Could not update tags'), 'the app reports success');
-        const { tags } = await services.getBookmark(bookmark);
+        const { tags, ...rest } = await services.getBookmark(bookmark);
         check(tags.includes(`${run.tag}_posted`) && !tags.includes(run.tag), 'the bookmark was retagged as posted', tags.join(', '));
+        const changed = ['title', 'link', 'note', 'excerpt'].filter((field) => rest[field] !== original[field]);
+        check(!changed.length, 'nothing else about the bookmark changed', changed.join(', '));
 
         await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Dismiss').click());
         const last = seen.size === MODES.length;
@@ -265,6 +278,8 @@ async function main() {
     writeJournal(run);
     const dog = startWatchdog();
     let app, browser, interrupted;
+    const secrets = [await readSecrets()];
+    const answers = [];   // everything the app sent to the browser
     const stop = new Promise((_, reject) => {
         interrupted = () => reject(new Error('interrupted'));
         for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, interrupted);
@@ -292,6 +307,7 @@ async function main() {
             browser = await puppeteer.launch({ args: ['--no-sandbox'] });
             const page = await browser.newPage();
             await page.setViewport({ width: 1100, height: 1000 });
+            page.on('response', (r) => { if (r.url().startsWith(APP)) answers.push(r.text().catch(() => '')); });
             page.on('pageerror', (error) => fail(`error in the page: ${error.message}`));
             await drive(page, run, shots, channels.map((c) => c.id), channels.some((c) => CHAR_LIMITS[c.service])).catch(async (error) => {
                 await page.screenshot({ path: path.join(shots, 'failure.png'), fullPage: true }).catch(() => { });
@@ -303,9 +319,16 @@ async function main() {
     } finally {
         // --- Clean-up ---
         await stopApp(app);
-        const blocked = fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').match(/^\[verify guard\] BLOCKED.*$/gm) : null;
+        const log = readLog();
+        const blocked = log.match(/^\[verify guard\] BLOCKED.*$/gm);
         if (blocked) fail(`the app tried something forbidden: ${blocked.join('; ')}`);
-        if (failures && fs.existsSync(LOG)) fs.copyFileSync(LOG, path.join(shots, 'server.log'));
+        secrets.push(await readSecrets());
+        const leaks = (text) => [...new Set(secrets.flatMap((s) => leakedSecrets(text, s)))];
+        const inLog = leaks(log);
+        const inBrowser = leaks((await Promise.all(answers)).join('\n'));
+        check(!inLog.length, 'no key is in the server log', inLog.join(', '));
+        check(!inBrowser.length, 'no key reached the browser', inBrowser.join(', '));
+        if (failures && log && !inLog.length) fs.writeFileSync(path.join(shots, 'server.log'), log);
         say('\nClean-up');
         const problems = await cleanUp(run);
         problems.forEach(fail);

@@ -791,4 +791,21 @@ describe('POST /api/publish', () => {
         expect(input.mode).toBe('addToQueue');
         expect(input.saveToDraft).toBe(true);
     });
+
+    it.each([undefined, null, '', 'NOW', 'shareNow', 'unknown'])('should create a draft when the mode is %s', async (bufferMode) => {
+        process.env.BUFFER_ACCESS_TOKEN = 'mock-buffer-token';
+        process.env.BUFFER_PROFILE_ID = 'mock-profile-id';
+        axios.post.mockClear();
+        axios.post.mockImplementation(() =>
+            Promise.resolve({ data: { data: { createPost: { __typename: 'PostActionSuccess', post: { id: 'id' } } } } })
+        );
+        const testApp = express();
+        testApp.use(express.json());
+        testApp.use('/api/publish', publishRoutes);
+
+        await request(testApp).post('/api/publish').send({ text: 'Unclear', bufferMode, targetChannels: ['ch1'] });
+
+        const { input } = axios.post.mock.calls.at(-1)[1].variables;
+        expect(input).toMatchObject({ mode: 'addToQueue', saveToDraft: true });
+    });
 });
