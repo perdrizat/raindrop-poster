@@ -118,12 +118,11 @@ const timestamp = () => {
 };
 
 // Turns a Chrome-launch failure into an actionable message. The two real causes
-// on a fresh box: a missing binary (Node 24.16/24.17 silently mis-extract it —
-// nodejs/node#63487) or missing system libraries (ldd enumerates those precisely).
-function diagnoseBrowserLaunch(err) {
+// on a fresh box: a missing binary, or missing system libraries (ldd enumerates those precisely).
+async function diagnoseBrowserLaunch(err) {
     const original = (err?.message || String(err)).split('\n')[0];
     let exe = '(unresolved)';
-    try { exe = puppeteer.executablePath(); } catch { /* not resolvable */ }
+    try { exe = await puppeteer.executablePath(); } catch { /* not resolvable */ }
     const installed = exe !== '(unresolved)' && fs.existsSync(exe);
     const out = [
         'E2E preflight: Chrome failed to launch — fix this before the suite can run.',
@@ -131,7 +130,7 @@ function diagnoseBrowserLaunch(err) {
     ];
     if (!installed) {
         out.push(
-            '  Chrome is not installed. Install under a pinned Node (<=24.15.0; 24.16/24.17 silently mis-extract — nodejs/node#63487):',
+            '  Chrome is not installed, or only partly. Install it again:',
             '    rm -rf ~/.cache/puppeteer && pnpm -C server exec puppeteer browsers install chrome',
         );
     } else {
@@ -156,7 +155,7 @@ describe('Screenshot E2E Integration', () => {
         try {
             browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox'] });
         } catch (err) {
-            throw new Error(diagnoseBrowserLaunch(err), { cause: err });
+            throw new Error(await diagnoseBrowserLaunch(err), { cause: err });
         } finally {
             await browser?.close().catch(() => {});
         }

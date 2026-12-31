@@ -42,8 +42,8 @@ Read these before you change what they cover, and update them in the same pull r
 
 ## Watch out for
 
-- **Node:** stay on the version in `.node-version`. Node 26 and 24.16 to 24.17 unpack Puppeteer's Chrome incompletely and report
-  success ([nodejs/node#63487](https://github.com/nodejs/node/issues/63487)).
+- **Node:** stay on 24, the major version in the Puppeteer image, so that development, CI and production match. Move all of them together
+  when that image does. Node 26 itself works (checked 2026-12-30 with 26.15.1).
 - **Puppeteer:** the image tag in the `Dockerfile` and the `puppeteer` package must be the same version, or Chrome isn't found.
 - **Container start:** `docker/entrypoint.sh` sets the firewall as root, then runs the app as `pptruser` without any rights. If the app has to
   reach something new on the local network, or write outside `/app/data`, it fails there but not with `pnpm dev`. After changes to the
